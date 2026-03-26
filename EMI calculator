@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+// First class (Logic class)
+class EMI_Calculator {
+    double P, R, N, EMI;
+
+    // Method to calculate EMI
+    void calculate(double principal, double annualRate, double months) {
+        P = principal;
+
+        // Convert annual rate to monthly decimal rate
+        R = annualRate / (12 * 100);
+
+        N = months;
+
+        EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    }
+
+    // Method to display EMI
+    void display() {
+        System.out.printf("Monthly EMI = %.2f\n", EMI);
+    }
+}
+
+// Second class (Main class)
+public class EMI calculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double principal, rate, months;
+
+        // Taking user input
+        System.out.println("Enter Principal Amount: ");
+        principal = sc.nextDouble();
+
+        System.out.println("Enter Annual Interest Rate (%): ");
+        rate = sc.nextDouble();
+
+        System.out.println("Enter Loan Tenure (months): ");
+        months = sc.nextDouble();
+
+        // Object creation
+        EMI_Calculator obj = new EMI_Calculator();
+
+        // Calling methods
+        obj.calculate(principal, rate, months);
+        obj.display();
+
+        sc.close();
+    }
+}
